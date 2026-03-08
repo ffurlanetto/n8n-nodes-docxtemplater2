@@ -20,8 +20,11 @@ export async function loadModule(
 	itemIndex: number,
 	config: { name: string; opts: string },
 ): Promise<DXT.Module> {
-	const context: Record<string, any> = { fetch: fetch, helpers: this.helpers, ...this.getWorkflowDataProxy(itemIndex) };
-
+	const context: Record<string, any> = {
+		fetch: fetch,
+		helpers: this.helpers,
+		...this.getWorkflowDataProxy(itemIndex),
+	};
 
 	const sandbox = new JavaScriptTinySandbox(context, config.opts);
 	const moduleConfig = await sandbox.runCode<any>();
