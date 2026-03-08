@@ -1,37 +1,25 @@
 // Loosely based on https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Code/JavaScriptSandbox.ts
 
 import EventEmitter from 'events';
-import { makeResolverFromLegacyOptions, NodeVM, Resolver } from 'vm2';
-
-const { NODE_FUNCTION_ALLOW_BUILTIN: builtIn, NODE_FUNCTION_ALLOW_EXTERNAL: external } =
-	process.env;
-
-export const vmResolver = makeResolverFromLegacyOptions({
-	external: external
-		? {
-				modules: external.split(','),
-				transitive: false,
-			}
-		: false,
-	builtin: builtIn?.split(',') ?? [],
-});
+// @ts-ignore
+import { VM } from 'vm2';
 
 export class JavaScriptTinySandbox extends EventEmitter {
-	private readonly vm: NodeVM;
+	private readonly vm: VM;
 
 	constructor(
 		context: any,
 		private jsCode: string,
-		options?: { resolver?: Resolver },
+		options?: any,
 	) {
 		super();
-		this.vm = new NodeVM({
+		this.vm = new VM({
 			console: 'redirect',
 			wrapper: 'none',
 			sandbox: context,
-			require: options?.resolver ?? vmResolver,
+			require: options?.resolver,
 			wasm: false,
-			strict: true
+			strict: true,
 		});
 
 		this.vm.on('console.log', (...args: unknown[]) => this.emit('output', ...args));

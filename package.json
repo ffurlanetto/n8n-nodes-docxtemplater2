@@ -40,12 +40,12 @@
     ]
   },
   "devDependencies": {
-    "@typescript-eslint/parser": "^7.15.0",
-    "eslint": "^8.56.0",
-    "eslint-plugin-n8n-nodes-base": "^1.16.3",
-    "gulp": "^4.0.2",
-    "prettier": "^3.3.2",
-    "typescript": "^5.5.3"
+    "@typescript-eslint/parser": "^8.56.1",
+    "eslint": "^10.0.3",
+    "eslint-plugin-n8n-nodes-base": "^1.16.6",
+    "gulp": "^5.0.1",
+    "prettier": "^3.8.1",
+    "typescript": "^5.9.3"
   },
   "peerDependencies": {
     "@langchain/core": "*",
@@ -53,11 +53,10 @@
   },
   "dependencies": {
     "@types/jexl": "^2.3.4",
-    "docxtemplater": "^3.60.1",
+    "docxtemplater": "^3.68.3",
     "events": "^3.3.0",
     "fast-glob": "^3.3.3",
     "jexl": "^2.3.0",
-    "pizzip": "^3.1.8",
-    "vm2": "^3.9.19"
+    "pizzip": "^3.2.0"
   }
 }
