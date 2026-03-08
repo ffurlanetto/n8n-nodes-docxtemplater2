@@ -1,8 +1,8 @@
-# n8n-nodes-docxtemplater
+# n8n-nodes-docxtemplater2
 
 > [!TIP]
 > If you're interested in generating documents using N8N from a Word/Excel/Powerpoint template, you may also be
-> interested [in the `n8n-nodes-carbonejs` node](https://github.com/jreyesr/n8n-nodes-carbonejs), which
+> interested [in the `n8n-nodes-carbonejs` node](https://github.com/ffurlanetto/n8n-nodes-carbonejs), which
 > uses [Carbone](https://carbone.io/) as the rendering engine.
 >
 > Carbone has a different syntax for filters/formatters and its node is simpler to use than this one, at the expense
@@ -35,14 +35,14 @@ formatters/filters/transforms that can transform data:
 
 [n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/reference/license/) workflow automation platform.
 
-[Installation](#installation)  \
+[Installation](#installation) \
 [Operations](#operations)\
-[Compatibility](#compatibility)  \
+[Compatibility](#compatibility) \
 [Usage](#usage) \
 →[Transforms](#render-transforms) \
 →[Docxtemplater Modules](#docxtemplater-modules)\
 →[Data Resolving](#data-resolving)\
-[Resources](#resources)  \
+[Resources](#resources) \
 [Version history](#version-history)
 
 ## Installation
@@ -97,20 +97,20 @@ With the context in the image above, it's possible to write tags like this (and,
 general, [anything else that is supported by Jexl, AKA Javascript Expression language](https://github.com/TomFrost/Jexl)
 in the Word document:
 
-* `{ first_name }`: Will simply be replaced by the corresponding JSON field, so the output document will contain `Joe`
-* `{ first_name + " " + last_name }`: Will execute a string concatenation, so the output will be `Joe Doe`
-* `{ first_name ? "Hello, " + first_name : "Hello!" }`: Supports
-	the [ternary operator](https://github.com/TomFrost/Jexl?tab=readme-ov-file#ternary-operator) (if X then Y else Z), and
-	special syntax for an operation similar to null-coalescing: `{ user.first_name ?: "Person" }`
-* `{ first_name | uppercase }`: Will read the `first_name` property and then call
-	a [transform](https://github.com/TomFrost/Jexl?tab=readme-ov-file#transforms) on it (must be implemented!
-	See [below](#render-transforms)). This may output, if so implemented, `JOE` if `first_name` is `Joe`
-* `{ positions["Chief of " in .title] }`: Will [filter the
-	`positions` array](https://github.com/TomFrost/Jexl?tab=readme-ov-file#collections) array such that only positions
-	that mention "Chief of ..." are kept
-* `{ getUsers("ACTIVE") }`: Functions, with and without arguments,
-	are [also supported](https://github.com/TomFrost/Jexl?tab=readme-ov-file#functions) at the top level (as the first
-	element, not just as transforms after a pipe)
+- `{ first_name }`: Will simply be replaced by the corresponding JSON field, so the output document will contain `Joe`
+- `{ first_name + " " + last_name }`: Will execute a string concatenation, so the output will be `Joe Doe`
+- `{ first_name ? "Hello, " + first_name : "Hello!" }`: Supports
+  the [ternary operator](https://github.com/TomFrost/Jexl?tab=readme-ov-file#ternary-operator) (if X then Y else Z), and
+  special syntax for an operation similar to null-coalescing: `{ user.first_name ?: "Person" }`
+- `{ first_name | uppercase }`: Will read the `first_name` property and then call
+  a [transform](https://github.com/TomFrost/Jexl?tab=readme-ov-file#transforms) on it (must be implemented!
+  See [below](#render-transforms)). This may output, if so implemented, `JOE` if `first_name` is `Joe`
+- `{ positions["Chief of " in .title] }`: Will [filter the
+  `positions` array](https://github.com/TomFrost/Jexl?tab=readme-ov-file#collections) array such that only positions
+  that mention "Chief of ..." are kept
+- `{ getUsers("ACTIVE") }`: Functions, with and without arguments,
+  are [also supported](https://github.com/TomFrost/Jexl?tab=readme-ov-file#functions) at the top level (as the first
+  element, not just as transforms after a pipe)
 
 All these can be freely mixed with Docxtemplater syntax, such
 as [loops](https://docxtemplater.com/docs/tag-types/#loops)
@@ -126,7 +126,7 @@ turns into
 
 This node has been developed on N8N v1.80.5. It should work with older versions as long as they
 include [Tools for AI nodes](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolcode/).
-If you encounter any problems, please [open an issue](https://github.com/jreyesr/n8n-nodes-docxtemplater/issues)!
+If you encounter any problems, please [open an issue](https://github.com/ffurlanetto/n8n-nodes-docxtemplater2/issues)!
 
 ## Usage
 
@@ -181,15 +181,15 @@ characters in the _first word_ of `some_field`.
 #### Built-in transforms
 
 The following transforms are bundled with this N8N node. Feel free
-to [open an issue](https://github.com/jreyesr/n8n-nodes-docxtemplater/issues) if you know of other transforms that could
+to [open an issue](https://github.com/ffurlanetto/n8n-nodes-docxtemplater2/issues) if you know of other transforms that could
 be useful to more people (for example, transforms that are commonly bundled with similar software):
 
-* `| JSONstringify`: Receives any data and returns a string, the result of JSON-serializing it. Use if your output Word
-	document displays data like `[Object object]` (that's the sign of a JS object trying to be converted to a string)
-* `| JSONparse`: The opposite of `| JSONstringify`, reads in a string that should contain a JSON-encoded document and
-	outputs the actual document. Use when the render data contains JSON-encoded data
-* `| length`: Receives something that has a "length" (e.g. strings or arrays) and returns a number with the length of
-	the data. If it's a string, the length is the number of characters. if it's an array, it's the number of elements
+- `| JSONstringify`: Receives any data and returns a string, the result of JSON-serializing it. Use if your output Word
+  document displays data like `[Object object]` (that's the sign of a JS object trying to be converted to a string)
+- `| JSONparse`: The opposite of `| JSONstringify`, reads in a string that should contain a JSON-encoded document and
+  outputs the actual document. Use when the render data contains JSON-encoded data
+- `| length`: Receives something that has a "length" (e.g. strings or arrays) and returns a number with the length of
+  the data. If it's a string, the length is the number of characters. if it's an array, it's the number of elements
 
 #### Custom transforms
 
@@ -229,37 +229,38 @@ to implement a transform:
 
 1. Add a new Custom Code tool to the Transforms
 2. Give it a name, **all lower-case**, which will be the name of the transform (the `| transform_name`) with which it'll
-	 be invoked
+   be invoked
 3. The Description can be left empty, it's useful when using tools for LLMs but this node doesn't use it
 4. Pick a language, Javascript if possible (Python
-	 [is less efficient and has some limitations](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.code/#python)),
-	 and I haven't tested it
+   [is less efficient and has some limitations](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.code/#python)),
+   and I haven't tested it
 5. Write code that reads from `query` or its sub-field `query.input`:
-	* If the tool takes no additional arguments, such as `{ some_var | uppercase }`, it must read from `query` directly:
-		`query` in the code will contain whatever value `some_var` has
-	* If the tool takes additional arguments, such as `{ some_var | split(" ") }`, it must read the input data from
-		`query.input` and the additional args from `query.args`. `query.args` is _an array_ where additional args are passed
-		in order (in this example, it'll be a 1-element array `[" "]` whose single element is a string with a single space).
-		Additionally, if the tool takes additional arguments, they will be exposed as `arg0`, `arg1` and so on (in other
-		words, you can also access the first transform argument as `query.arg0`). This is provided to allow the use of
-		tools that can't index into arrays, such as
-		the [HTTP Request Tool](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolhttprequest/)
-		that only accepts placeholders like `{arg0}` of type String, but not `{args.0}` or `{args[0]}` with `args` of type
-		Array
+   - If the tool takes no additional arguments, such as `{ some_var | uppercase }`, it must read from `query` directly:
+     `query` in the code will contain whatever value `some_var` has
+   - If the tool takes additional arguments, such as `{ some_var | split(" ") }`, it must read the input data from
+     `query.input` and the additional args from `query.args`. `query.args` is _an array_ where additional args are passed
+     in order (in this example, it'll be a 1-element array `[" "]` whose single element is a string with a single space).
+     Additionally, if the tool takes additional arguments, they will be exposed as `arg0`, `arg1` and so on (in other
+     words, you can also access the first transform argument as `query.arg0`). This is provided to allow the use of
+     tools that can't index into arrays, such as
+     the [HTTP Request Tool](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolhttprequest/)
+     that only accepts placeholders like `{arg0}` of type String, but not `{args.0}` or `{args[0]}` with `args` of type
+     Array
 6. In the code, perform whichever operations on the input data
 7. **IMPORTANT** If using a transform that receives additional params, it's necessary to also enable the **Specify Input
-	 Schema** switch, change **Schema Type** to **Generate From JSON Example** and provide a **JSON Example** that looks
-	 like the actual data that will be provided:
-	  ```json
-		 {
-			"input": "sample input",
-			"args": [" "]
-		}
-		```
+   Schema** switch, change **Schema Type** to **Generate From JSON Example** and provide a **JSON Example** that looks
+   like the actual data that will be provided:
+   ````json
+   	 {
+   		"input": "sample input",
+   		"args": [" "]
+   	}
+   	```
+   ````
 8. Return **a single string** from the code snippet. If you need to return a more complex object (e.g. an array or an
-	 Object), call `JSON.stringify(...)` (for JS) on it before returning so it returns as a string
-	* This won't affect chained transforms, such as `{ some_field | transformA | transformB }`: If `| transformA` is
-		forced to stringify its return object, `| transformB` will receive the _real_ object as `query` or `query.input`
+   Object), call `JSON.stringify(...)` (for JS) on it before returning so it returns as a string
+   - This won't affect chained transforms, such as `{ some_field | transformA | transformB }`: If `| transformA` is
+     forced to stringify its return object, `| transformB` will receive the _real_ object as `query` or `query.input`
 
 Example of a transform with no params, where the input can be accessed using the `query` name:
 
@@ -319,29 +320,29 @@ as [outlined here](https://community.n8n.io/t/external-module-merge-multiple-pdf
 #### Configuration
 
 1. Go to the node's advanced options (**Add option** button at the bottom of the node's config. Add the **Extra Modules
-	 ** option
+   ** option
 2. Click the **Add Module** button
 3. Choose a module in the **Name** dropdown. It'll list packages that conform to the structure `docxtemplater*module*`
-	 that are available in the same location as the N8N package itself (location varies per OS, and depending on whether
-	 you're using NVM or straight NPM)
+   that are available in the same location as the N8N package itself (location varies per OS, and depending on whether
+   you're using NVM or straight NPM)
 4. In the **Options** code editor, provide any configuration options that the module needs. This code needs to return an
-	 Object
-	* The module's docs should contain any required config. Look for the object that is passed as the first and only
-		argument to the `new NameModule(...)` call
-	* The default code simply creates an empty object `let opts = {}` and returns it
-	* For instance, the [Footnotes module](https://docxtemplater.com/modules/footnotes/) requires no config, since its
-		creation is done with `new FootnoteModule({})`. The default code works for this module
-	* By contrast, the [Image module](https://docxtemplater.com/modules/image/#usage-nodejs) requires config (it's the
-		`imageOptions` object in the sample code). Use the docs' code as a starting point
+   Object
+   - The module's docs should contain any required config. Look for the object that is passed as the first and only
+     argument to the `new NameModule(...)` call
+   - The default code simply creates an empty object `let opts = {}` and returns it
+   - For instance, the [Footnotes module](https://docxtemplater.com/modules/footnotes/) requires no config, since its
+     creation is done with `new FootnoteModule({})`. The default code works for this module
+   - By contrast, the [Image module](https://docxtemplater.com/modules/image/#usage-nodejs) requires config (it's the
+     `imageOptions` object in the sample code). Use the docs' code as a starting point
 5. In the code editor, you can access the same context as in a Code node, such as `require(...)`ing Node modules, or
-	 accesing `$item` and other execution variables
+   accesing `$item` and other execution variables
 
 See example configuration below:
 
 ![a screenshot of the N8N UI showing a module and its config](imgs/readme_modules.png)
 
 ```js
-const fs = require("fs");
+const fs = require('fs');
 
 let opts = {};
 
@@ -349,38 +350,43 @@ const getbinary = this.helpers.getBinaryDataBuffer;
 
 opts.getImage = async function (tagValue, tagName) {
 	const url = await tagValue;
-	if (url.match(/^https?:\/\//)) { // URL, download it
-		return fetch(url).then(r => r.arrayBuffer())
-	} else if (url.match(/^file:\/\//) || url.startsWith("/")) { // local file
-		const path = url.replace("file://", "");
+	if (url.match(/^https?:\/\//)) {
+		// URL, download it
+		return fetch(url).then((r) => r.arrayBuffer());
+	} else if (url.match(/^file:\/\//) || url.startsWith('/')) {
+		// local file
+		const path = url.replace('file://', '');
 		return fs.readFileSync(path);
-	} else if (url.match(/binary:\/\//)) { // Ref to N8N binary data, read and return it
-		const name = url.replace("binary://", "");
-		return getbinary($itemIndex, name)
+	} else if (url.match(/binary:\/\//)) {
+		// Ref to N8N binary data, read and return it
+		const name = url.replace('binary://', '');
+		return getbinary($itemIndex, name);
 	} else {
-		throw new Error(`Unable to handle image ${url}! URLs (http:// or https://) and local files (file:///path/to/file or /path/to/file) are supported.`);
+		throw new Error(
+			`Unable to handle image ${url}! URLs (http:// or https://) and local files (file:///path/to/file or /path/to/file) are supported.`,
+		);
 	}
-}
+};
 
 opts.getSize = function (img, tagValue, tagName) {
 	return [150, 150];
-}
+};
 
 return opts;
 ```
 
 Note that:
 
-* In this code window, it's possible to `require(...)` Node.js packages, subject to the
-	usual [admin-configurable restrictions on which nodes can be imported](https://docs.n8n.io/hosting/configuration/configuration-examples/modules-in-code-node/)
-* The [`fetch()` function](https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch) is also available so HTTP
-	requests can be made
-* [Any variables and functions](https://docs.n8n.io/code/builtin/current-node-input/) that would be available in a Code
-	node using JS and mode "Run once for each item" are also available here, such as `$item`, `$json`, `$binary`, [the
-	`helpers` property of
-	`IExecuteFuntions`](https://github.com/n8n-io/n8n/blob/d2dd1796a871ee41681acc44ad01dfb0bbd5eee1/packages/workflow/src/Interfaces.ts#L925),
-	and [any properties of
-	`IWorkflowDataProxyData`](https://github.com/n8n-io/n8n/blob/d2dd1796a871ee41681acc44ad01dfb0bbd5eee1/packages/workflow/src/Interfaces.ts#L1986)
+- In this code window, it's possible to `require(...)` Node.js packages, subject to the
+  usual [admin-configurable restrictions on which nodes can be imported](https://docs.n8n.io/hosting/configuration/configuration-examples/modules-in-code-node/)
+- The [`fetch()` function](https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch) is also available so HTTP
+  requests can be made
+- [Any variables and functions](https://docs.n8n.io/code/builtin/current-node-input/) that would be available in a Code
+  node using JS and mode "Run once for each item" are also available here, such as `$item`, `$json`, `$binary`, [the
+  `helpers` property of
+  `IExecuteFuntions`](https://github.com/n8n-io/n8n/blob/d2dd1796a871ee41681acc44ad01dfb0bbd5eee1/packages/workflow/src/Interfaces.ts#L925),
+  and [any properties of
+  `IWorkflowDataProxyData`](https://github.com/n8n-io/n8n/blob/d2dd1796a871ee41681acc44ad01dfb0bbd5eee1/packages/workflow/src/Interfaces.ts#L1986)
 
 ### Data Resolving
 
@@ -409,7 +415,7 @@ be accessed as `query.arg0`, `query.arg1` and so on (remember to also Specify In
 the Placeholders in the HTTP Request tool).
 
 | Template                                                   | Tool         | Notes                                                                                                                                       | Data Resolver                                                                                                                |
-|------------------------------------------------------------|--------------|---------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------|
+| ---------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `{ getUsers() }`                                           | HTTP Request | Takes no params                                                                                                                             | ![a HTTP Request Tool that outputs a JSON array](imgs/readme_resolver_http_noargs.png)                                       |
 | `{ getUserById(1) }`                                       | HTTP Request | `arg0` will be available on tool, as a Number                                                                                               | ![a HTTP Request Tool that receives a number and outputs a JSON object](imgs/readme_resolver_http_arg.png)                   |
 | `{ (getUserById(1) \| JSONparse).first_name \| toUpper } ` | HTTP Request | Gets the user as above, parses JSON response, accesses a property and then applies a custom Transform                                       | _(same as above)_                                                                                                            |
@@ -419,19 +425,18 @@ the Placeholders in the HTTP Request tool).
 
 ## Resources
 
-* [n8n community nodes documentation](https://docs.n8n.io/integrations/community-nodes/)
-* <https://docxtemplater.com/docs/tag-types/>
+- [n8n community nodes documentation](https://docs.n8n.io/integrations/community-nodes/)
+- <https://docxtemplater.com/docs/tag-types/>
 
 ## Version history
 
 ### v1.0.1
 
-* If a single error happens while rendering, show it instead of a MultiError message
+- If a single error happens while rendering, show it instead of a MultiError message
 
 ### v1.0.0
 
-* Initial release, basic rendering functionality
-* Custom Transforms/filters (both `{ something | transformA }` and `{ something | transform("param") }`)
-* Supports Docxtemplater's Modules, Pro or third-party
-* Custom Data Resolvers (data inputs) (both `{ getData() }` and `{ getData("param") }`)
-
+- Initial release, basic rendering functionality
+- Custom Transforms/filters (both `{ something | transformA }` and `{ something | transform("param") }`)
+- Supports Docxtemplater's Modules, Pro or third-party
+- Custom Data Resolvers (data inputs) (both `{ getData() }` and `{ getData("param") }`)

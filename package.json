@@ -1,62 +1,62 @@
 {
-  "name": "n8n-nodes-docxtemplater",
-  "version": "1.0.1",
-  "description": "n8n node to create Word/Excel/Powerpoint documents from template documents, using docxtemplater",
-  "keywords": [
-    "n8n-community-node-package"
-  ],
-  "license": "MIT",
-  "homepage": "https://github.com/jreyesr/n8n-nodes-docxtemplater",
-  "author": {
-    "name": "jreyesr",
-    "email": "npm@jreyesr.com"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/jreyesr/n8n-nodes-docxtemplater"
-  },
-  "engines": {
-    "node": ">=18.10",
-    "pnpm": ">=9.1"
-  },
-  "packageManager": "pnpm@9.1.4",
-  "main": "index.js",
-  "scripts": {
-    "build": "tsc && gulp build:icons",
-    "dev": "tsc --watch",
-    "format": "prettier nodes --write",
-    "lint": "eslint nodes package.json",
-    "lintfix": "eslint nodes package.json --fix",
-    "prepublishOnly": "pnpm build && pnpm lint -c .eslintrc.prepublish.js nodes package.json"
-  },
-  "files": [
-    "dist"
-  ],
-  "n8n": {
-    "n8nNodesApiVersion": 1,
-    "credentials": [],
-    "nodes": [
-      "dist/nodes/DocxTemplater/DocxTemplater.node.js"
-    ]
-  },
-  "devDependencies": {
-    "@typescript-eslint/parser": "^8.56.1",
-    "eslint": "^10.0.3",
-    "eslint-plugin-n8n-nodes-base": "^1.16.6",
-    "gulp": "^5.0.1",
-    "prettier": "^3.8.1",
-    "typescript": "^5.9.3"
-  },
-  "peerDependencies": {
-    "@langchain/core": "*",
-    "n8n-workflow": "*"
-  },
-  "dependencies": {
-    "@types/jexl": "^2.3.4",
-    "docxtemplater": "^3.68.3",
-    "events": "^3.3.0",
-    "fast-glob": "^3.3.3",
-    "jexl": "^2.3.0",
-    "pizzip": "^3.2.0"
-  }
+	"name": "n8n-nodes-docxtemplater2",
+	"version": "1.0.1",
+	"description": "n8n node to create Word/Excel/Powerpoint documents from template documents, using docxtemplater",
+	"keywords": [
+		"n8n-community-node-package"
+	],
+	"license": "MIT",
+	"homepage": "https://github.com/ffurlanetto/n8n-nodes-docxtemplater2",
+	"author": {
+		"name": "ffurlanetto",
+		"email": "npm@ffurlanetto.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/ffurlanetto/n8n-nodes-docxtemplater2"
+	},
+	"engines": {
+		"node": ">=18.10",
+		"pnpm": ">=9.1"
+	},
+	"packageManager": "pnpm@9.1.4",
+	"main": "index.js",
+	"scripts": {
+		"build": "tsc && gulp build:icons",
+		"dev": "tsc --watch",
+		"format": "prettier nodes --write",
+		"lint": "eslint nodes package.json",
+		"lintfix": "eslint nodes package.json --fix",
+		"prepublishOnly": "pnpm build && pnpm lint -c .eslintrc.prepublish.js nodes package.json"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"credentials": [],
+		"nodes": [
+			"dist/nodes/DocxTemplater/DocxTemplater.node.js"
+		]
+	},
+	"devDependencies": {
+		"@typescript-eslint/parser": "^8.56.1",
+		"eslint": "^10.0.3",
+		"eslint-plugin-n8n-nodes-base": "^1.16.6",
+		"gulp": "^5.0.1",
+		"prettier": "^3.8.1",
+		"typescript": "^5.9.3"
+	},
+	"peerDependencies": {
+		"@langchain/core": "*",
+		"n8n-workflow": "*"
+	},
+	"dependencies": {
+		"@types/jexl": "^2.3.4",
+		"docxtemplater": "^3.68.3",
+		"events": "^3.3.0",
+		"fast-glob": "^3.3.3",
+		"jexl": "^2.3.0",
+		"pizzip": "^3.2.0"
+	}
 }

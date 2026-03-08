@@ -29,7 +29,7 @@ export class DocxTemplater implements INodeType {
 	description: INodeTypeDescription = {
 		codex: {
 			resources: {
-				primaryDocumentation: [{ url: 'https://github.com/jreyesr/n8n-nodes-docxtemplater' }],
+				primaryDocumentation: [{ url: 'https://github.com/ffurlanetto/n8n-nodes-docxtemplater2' }],
 			},
 		},
 		properties: [
